@@ -13,13 +13,14 @@ consumer.on('message', async (message) => {
     const orderDetails = JSON.parse(message.value);
   
      
-    const { userid, productName, address, email, paymentAmount } = orderDetails;
+    const { orderid, userid, productName, address, email, paymentAmount } = orderDetails;
   
      
     const user = await orderSchema.User.findOne({ userid });    
     if (user) {
       logger.info('User authenticated. Processing order creation.');
       const newOrder = new orderSchema.Order({
+          orderid,
           userid,
           productName,
           address,
