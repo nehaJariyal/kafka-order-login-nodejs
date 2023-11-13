@@ -1,0 +1,70 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "Payment Producer API",
+      "version": "1.0.0",
+      "description": "API for producing Payment requests to Kafka."
+    },
+    "paths": {
+      "/payment": {
+        "post": {
+          "summary": "Payment Request ",
+          "requestBody": {
+            "description": "Payment request data",
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "userid": {
+                      "type": "string",
+                      "description": "userId of the customer"
+                    },
+                    "orderid": {
+                        "type": "string",
+                        "description": "orderId of the customer"
+                      },
+                    "productName": {
+                      "type": "string",
+                      "description": "productName of the customer"
+                    },
+                    "paymentAmount": {
+                      "type": "string",
+                      "description": "payment amount"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Payment  successfully",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "message": "payment  successfully"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Error creating payment-service",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "error": "Error creating  payment-service"
+                  }
+                }
+              }
+            }
+          }
+           
+        }
+      }
+    }
+    
+  }
+  
+  

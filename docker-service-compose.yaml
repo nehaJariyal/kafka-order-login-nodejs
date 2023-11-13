@@ -1,0 +1,51 @@
+version: '3'
+
+services:
+  user-service:
+    build:
+      context: ./user-service/.
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    networks:
+      - mynetwork
+
+  order-service:
+    build:
+      context: ./order-service/.
+      dockerfile: Dockerfile
+    ports:
+      - '9090:9090'
+    networks:
+      - mynetwork
+  order-consumer:
+    build:
+      context: ./order-consumer/.
+      dockerfile: Dockerfile
+    ports:
+      - '9091:9091'
+    networks:
+      - mynetwork
+
+  payment-service:
+    build:
+      context: ./payment-service/.
+      dockerfile: Dockerfile
+    ports:
+      - '9093:9093'
+    networks:
+      - mynetwork
+
+  payment-consumer:
+    build:
+      context: ./payment-consumer/.
+      dockerfile: Dockerfile
+    ports:
+      - '9094:9094'
+    networks:
+      - mynetwork
+  
+
+networks:
+  mynetwork:
+    driver: bridge

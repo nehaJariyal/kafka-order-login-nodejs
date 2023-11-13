@@ -1,0 +1,91 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "Order Producer API",
+      "version": "1.0.0",
+      "description": "API for producing order requests to Kafka."
+    },
+    "paths": {
+      "/createOrder": {
+        "post": {
+          "summary": "Order Request",
+          "requestBody": {
+            "description": "Order request data",
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "userid": {
+                      "type": "string",
+                      "description": "userId of the customer"
+                    },
+                    "orderid": {
+                        "type": "string",
+                        "description": "userId of the customer"
+                      },
+                    "productName": {
+                      "type": "string",
+                      "description": "productName of the customer"
+                    },
+                    "address": {
+                        "type": "string",
+                        "description": "address of the customer"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "email of the customer"
+                      },
+                    "paymentAmount": {
+                      "type": "string",
+                      "description": "payment amount"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Order created successfully",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "message": "Order created successfully"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Error creating order",
+              "content": {
+                "application/json": {
+                  "example": {
+                    "error": "Error creating order"
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "BearerAuth": []
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "securitySchemes": {
+        "BearerAuth": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT"
+        }
+      }
+    }
+  }
+  
+  
+  
