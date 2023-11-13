@@ -11,6 +11,7 @@ const User = mongoose.model('users', new mongoose.Schema({
 }));
 
 const Order = mongoose.model('Order', new mongoose.Schema({
+    orderid: String,
     userid: String,
     productName: String,
     address: String,
