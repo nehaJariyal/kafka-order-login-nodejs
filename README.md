@@ -1,7 +1,7 @@
 # Steps To RUN:
 
 ```
-docker-compose up
+docker-compose -f ocker-compose.yaml up
 ```
 Once kafka is reday and topic has been created, then open new terminal and run this command 
 ```
